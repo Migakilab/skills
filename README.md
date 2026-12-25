@@ -33,3 +33,7 @@ Claude Code doesn't update plugins like this one by itself. Run `claude plugin u
 ## What it can see
 
 Claude sees what the key's owner may open, and nothing else. Your key stays in Claude Code's own credential store. To stop, press **Disconnect** in **Settings**, **Connections**.
+
+## Licence
+
+[MIT](LICENSE)
