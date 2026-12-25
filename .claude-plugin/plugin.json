@@ -1,0 +1,27 @@
+{
+  "name": "migaki",
+  "version": "0.1.0",
+  "description": "Connects Claude Code to Migaki Suite: ask your organisation's files, keep decisions, make documents and see what needs you.",
+  "author": {
+    "name": "Migaki Studios"
+  },
+  "homepage": "https://askorion.com.ng/docs/api/",
+  "keywords": [
+    "migaki",
+    "memory",
+    "files",
+    "documents"
+  ],
+  "mcpServers": "./.mcp.json",
+  "userConfig": {
+    "key": {
+      "type": "string",
+      "title": "Your Migaki Suite key",
+      "description": "In Migaki Suite open Settings, Connections, name this agent and press Connect. Paste the key it shows.",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "privacyPolicyUrl": "https://askorion.com.ng/docs/legal/#privacy",
+  "icon": "./.claude-plugin/icon.png"
+}

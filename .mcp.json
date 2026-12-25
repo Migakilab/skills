@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "suite": {
+      "type": "http",
+      "url": "https://app.askorion.com.ng/v1/mcp",
+      "headers": { "Authorization": "Bearer ${user_config.key}" }
+    }
+  }
+}

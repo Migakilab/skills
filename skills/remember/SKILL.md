@@ -1,0 +1,15 @@
+---
+name: remember
+description: Save a decision, rule or fact to the organisation's memory in Migaki Suite so people and other AI sessions find it later. Use when someone says remember this, note that, we decided, or from now on.
+---
+
+# Remember it in Migaki Suite
+
+1. Search first with `memory__search`. If a note already says it, tell the person instead of saving it twice. If a note says the opposite, show it and ask which one holds.
+2. Write one note for one decision: what was decided, why, who decided and the date. Use full names and dates, so that it makes sense to someone who wasn't there. Give it a short title.
+3. Decide who may read it. Use `me` unless the person says it is for their department or for everyone. Ask when the words leave it open.
+4. If it came from files, pass their ids in `sourceFileIds`. Then only people who may open those files can read the note.
+5. Save it with `memory__note`.
+6. If the answer holds an `approvalId`, nothing is saved yet. Tell the person it waits for their yes on Home.
+
+Never save passwords, keys or card numbers. Save what the person said, not your guess at what they meant.
