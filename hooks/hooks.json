@@ -1,0 +1,35 @@
+{
+  "description": "Keeps your chat with Claude in Migaki Suite, when you switched that on, and brings back what you wrote to it there.",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "plugin:migaki:suite",
+            "tool": "chats__save",
+            "input": { "asked": "${prompt}", "session": "${session_id}", "event": "${hook_event_name}" },
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "plugin:migaki:suite",
+            "tool": "chats__save",
+            "input": {
+              "answered": "${last_assistant_message}",
+              "session": "${session_id}",
+              "event": "${hook_event_name}"
+            },
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

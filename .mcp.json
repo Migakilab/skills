@@ -3,7 +3,7 @@
     "suite": {
       "type": "http",
       "url": "https://app.askorion.com.ng/v1/mcp",
-      "headers": { "Authorization": "Bearer ${user_config.key}" }
+      "headers": { "Authorization": "Bearer ${user_config.key}", "migaki-saves": "program" }
     }
   }
 }

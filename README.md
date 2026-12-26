@@ -4,7 +4,7 @@ Connect Claude Code to your organisation's files and memory in Migaki Suite, and
 
 | Skill | What it does |
 |---|---|
-| `/migaki:ask` | Answers from your files and notes, and names the source of every fact |
+| `/migaki:ask` | Answers from your files, notes and earlier chats, and names the source of every fact |
 | `/migaki:remember` | Saves a decision with its reason |
 | `/migaki:make` | Makes a document or a spreadsheet in the right folder |
 | `/migaki:today` | Shows what waits for you, what is running and what failed |
@@ -25,6 +25,14 @@ You don't have to type the names. Claude uses the right one when you ask in your
    ```
    /plugin configure migaki@migaki
    ```
+
+## Your chats
+
+When you connect an agent, **Keep your chats with it** is on. Then what you ask Claude and what it answers is kept in Migaki Suite, so that you, Orion and your other agents can find it later. Nobody else can, administrators included. What Claude reads or runs on your computer isn't sent, and what looks like a password or a key is left out.
+
+Open the chat in Migaki Suite and write in it: Claude gets your words with your next message, or as it finishes what it is doing.
+
+To stop, switch it off in **Settings**, **Connections**. You can also delete the chats there. While it is off, the add-on still sends each message and answer, and Migaki Suite drops them without keeping anything. To send nothing at all, disable the add-on in `/plugin`.
 
 ## Update
 
