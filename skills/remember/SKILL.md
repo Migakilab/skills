@@ -9,7 +9,7 @@ description: Save a decision, rule or fact to the organisation's memory in Migak
 2. Write one note for one decision: what was decided, why, who decided and the date. Use full names and dates, so that it makes sense to someone who wasn't there. Give it a short title.
 3. Decide who may read it. Use `me` unless the person says it is for their department or for everyone. Ask when the words leave it open.
 4. If it came from files, pass their ids in `sourceFileIds`. Then only people who may open those files can read the note.
-5. Save it with `memory__note`.
+5. Save it with `memory__note`. For something that changes, such as where a project stands, give `project` and a short `key`: the same key changes that note, so nobody finds two that disagree.
 6. If the answer holds an `approvalId`, nothing is saved yet. Tell the person it waits for their yes on Home.
 
 Never save passwords, keys or card numbers. Save what the person said, not your guess at what they meant.

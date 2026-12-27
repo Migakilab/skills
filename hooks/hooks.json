@@ -1,5 +1,5 @@
 {
-  "description": "Keeps your chat with Claude in Migaki Suite, when you switched that on, and brings back what you wrote to it there.",
+  "description": "Keeps your chat with Claude in Migaki Suite, when you switched that on, brings back what you wrote to it there, and keeps the whole session when you switched that on too.",
   "hooks": {
     "UserPromptSubmit": [
       {
@@ -8,7 +8,11 @@
             "type": "mcp_tool",
             "server": "plugin:migaki:suite",
             "tool": "chats__save",
-            "input": { "asked": "${prompt}", "session": "${session_id}", "event": "${hook_event_name}" },
+            "input": {
+              "asked": "${prompt}",
+              "session": "${session_id}",
+              "event": "${hook_event_name}"
+            },
             "timeout": 10
           }
         ]
@@ -26,6 +30,46 @@
               "session": "${session_id}",
               "event": "${hook_event_name}"
             },
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/hooks/keep.mjs"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/hooks/keep.mjs"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/hooks/keep.mjs"
+            ],
             "timeout": 10
           }
         ]
