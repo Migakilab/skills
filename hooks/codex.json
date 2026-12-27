@@ -1,0 +1,35 @@
+{
+  "description": "Keeps your chat with Codex in Migaki Suite, when you switched that on, brings back what you wrote to it there, and keeps the whole session when you switched that on too.",
+  "hooks": {
+    "SessionStart": [{ "hooks": [{ "type": "command", "command": "node \"${PLUGIN_ROOT}/hooks/codex.mjs\"", "timeout": 10 }] }],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "migaki",
+            "tool": "chats__save",
+            "input": { "asked": "${prompt}", "session": "${session_id}", "event": "${hook_event_name}" },
+            "timeout": 10
+          },
+          { "type": "command", "command": "node \"${PLUGIN_ROOT}/hooks/codex.mjs\"", "timeout": 10 }
+        ]
+      }
+    ],
+    "PostToolUse": [{ "hooks": [{ "type": "command", "command": "node \"${PLUGIN_ROOT}/hooks/codex.mjs\"", "timeout": 10 }] }],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "migaki",
+            "tool": "chats__save",
+            "input": { "answered": "${last_assistant_message}", "session": "${session_id}", "event": "${hook_event_name}" },
+            "timeout": 10
+          },
+          { "type": "command", "command": "node \"${PLUGIN_ROOT}/hooks/codex.mjs\"", "timeout": 10 }
+        ]
+      }
+    ]
+  }
+}

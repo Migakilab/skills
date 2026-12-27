@@ -1,0 +1,13 @@
+{
+  "name": "migaki",
+  "version": "0.4.0",
+  "license": "MIT",
+  "description": "Connects Codex to Migaki Suite: ask your organisation's files and your earlier chats, keep decisions and whole sessions, make documents and see what needs you.",
+  "author": {
+    "name": "Migaki Studios"
+  },
+  "homepage": "https://askorion.com.ng/docs/skills/",
+  "skills": "./skills/",
+  "hooks": "./hooks/codex.json",
+  "mcpServers": {}
+}

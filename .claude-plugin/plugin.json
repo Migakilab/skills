@@ -1,6 +1,6 @@
 {
   "name": "migaki",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "license": "MIT",
   "description": "Connects Claude Code to Migaki Suite: ask your organisation's files and your earlier chats, keep decisions and whole sessions, make documents and see what needs you.",
   "author": {
@@ -18,7 +18,7 @@
     "key": {
       "type": "string",
       "title": "Your Migaki Suite key",
-      "description": "In Migaki Suite open Settings, Connections, name this agent and press Connect. Paste the key it shows.",
+      "description": "In Migaki Suite open Workspaces, Agents, press Connect an agent and choose Claude Code. The command it shows ends with your key.",
       "sensitive": true,
       "required": true
     }
