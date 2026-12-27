@@ -24,7 +24,8 @@ await new Promise((ready) => server.listen(0, "127.0.0.1", ready));
 after(() => server.close());
 beforeEach(() => Object.assign(suite, { keeps: true, everything: true, down: false, calls: [] }));
 
-const at = "2026-12-27T09:00:00.000Z";
+/** A little ahead, so that whole sessions were on by then, unless a test says otherwise. */
+const at = new Date(Date.now() + 600_000).toISOString();
 const line = (type, uuid, content, more = {}) => `${JSON.stringify({ type, uuid, timestamp: at, message: { content }, ...more })}\n`;
 const WORK =
   line("user", "u1", "Why is the page slow?") +
@@ -94,6 +95,30 @@ test("nothing it read or ran leaves the computer while whole sessions are off, t
   assert.deepEqual(sent().map((one) => one.text), ["Now it is on."]);
 });
 
+test("what was done while it was off stays, even when nobody could be asked at the time", async () => {
+  const p = place();
+  suite.everything = false;
+  await run(p, "SessionStart");
+  suite.down = true;
+  writeFileSync(p.transcript, line("user", "old", "A private matter.", { timestamp: new Date().toISOString() }));
+  await run(p);
+  Object.assign(suite, { down: false, everything: true });
+  await wait(20);
+  await run(p, "SessionStart", "s2");
+  appendFileSync(p.transcript, line("user", "u9", "Now it is on."));
+  await run(p);
+  assert.deepEqual(sent().map((one) => one.text), ["Now it is on."]);
+});
+
+test("a deleted chat is not sent again, and does not switch the others off", async () => {
+  const p = place();
+  writeFileSync(p.transcript, WORK);
+  suite.everything = undefined;
+  suite.keeps = false;
+  await run(p);
+  assert.equal(sent().length, 0);
+});
+
 test("what could not be sent goes with the next session", async () => {
   const p = place();
   writeFileSync(p.transcript, WORK);
@@ -103,7 +128,7 @@ test("what could not be sent goes with the next session", async () => {
   suite.down = false;
   await run(p, "SessionStart", "s2");
   assert.equal(sent().length, 5);
-  assert.ok(suite.calls.every((one) => one.arguments.session === "s1" || one.name === "memory__note"));
+  assert.ok(suite.calls.filter((one) => one.arguments.parts?.length).every((one) => one.arguments.session === "s1"));
 });
 
 test("a script that died holds nobody up", async () => {

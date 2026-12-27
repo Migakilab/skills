@@ -105,8 +105,11 @@ const OURS = /^mcp__.*(migaki|suite)/i;
 const doing = (name, input) =>
   name === "Bash" && typeof input?.command === "string" ? input.command : JSON.stringify(input ?? {}, null, 1);
 
-/** The parts a stretch of a session file holds. `names` remembers which tool a result belongs to, across stretches. */
-export function partsOf(lines, names = {}, helper) {
+/**
+ * The parts a stretch of a session file holds, from the moment whole sessions were on. `names` remembers which tool a result belongs to,
+ * across stretches.
+ */
+function partsOf(lines, names, helper, since) {
   const parts = [];
   const add = (id, kind, text, at, title) => {
     const clean = withoutSecrets(text ?? "");
@@ -134,6 +137,7 @@ export function partsOf(lines, names = {}, helper) {
     if (entry.type === "ai-title" || entry.type === "custom-title") title = entry.aiTitle ?? entry.customTitle ?? title;
     const { uuid, timestamp: at, message } = entry;
     if (!message || !uuid || (entry.type !== "user" && entry.type !== "assistant")) continue;
+    if (!(Date.parse(at) >= since)) continue;
     const blocks = typeof message.content === "string" ? [{ type: "text", text: message.content }] : (message.content ?? []);
     if (entry.isCompactSummary) {
       add(uuid, "handover", textOf(blocks), at);
@@ -186,7 +190,7 @@ function* callsOf(parts) {
 }
 
 /** The project's usual name: the folder its repository is in, whichever copy of it is open. */
-export function projectOf(folder) {
+function projectOf(folder) {
   if (!folder) return undefined;
   try {
     const git = execFileSync("git", ["-C", folder, "rev-parse", "--path-format=absolute", "--git-common-dir"], {
@@ -255,7 +259,7 @@ async function sendFile(state, file, helper) {
     const { lines, end } = linesAfter(file, about.from);
     if (end === about.from) return;
     const names = { ...about.names };
-    const { parts, title } = partsOf(lines, names, helper);
+    const { parts, title } = partsOf(lines, names, helper, state.since);
     if (state.everything) {
       for (const some of callsOf(parts)) {
         const answer = await call("chats__save", {
@@ -273,10 +277,22 @@ async function sendFile(state, file, helper) {
   }
 }
 
+/**
+ * Asks whether whole sessions are on, and remembers since when. What was done before that moment is never sent, not even when Migaki
+ * Suite could not be reached at the time.
+ */
+async function isOn(session) {
+  const file = join(DATA, `on-${hash(KEY)}.json`);
+  const asked = await call("chats__save", { ...(session ? { session } : {}), event: "Keeping", parts: [] });
+  if (asked.everything === undefined) return undefined; // This one chat was deleted, or no chat is kept: it says nothing of the switch.
+  const since = asked.everything ? (read(file, {}).since ?? Date.now()) : undefined;
+  write(file, { since });
+  return since;
+}
+
 async function sendSession(state) {
-  const asked = await call("chats__save", { session: state.session, event: "Keeping", parts: [] });
-  // A chat that is not kept, or was deleted, is passed over: what was said while it was off stays on the computer for good.
-  state.everything = asked.kept === true && asked.everything === true;
+  state.since = await isOn(state.session);
+  state.everything = state.since !== undefined;
   await sendFile(state, state.transcript);
   const helpers = join(state.transcript.replace(/\.jsonl$/, ""), "subagents");
   if (existsSync(helpers))
@@ -336,6 +352,7 @@ async function main(input) {
   const folder = process.env.CLAUDE_PROJECT_DIR ?? input.cwd;
   const at = join(DATA, "sessions", `${hash(input.session_id)}.json`);
   if (input.hook_event_name === "SessionStart") {
+    await isOn();
     // What an earlier session could not send: the connection was gone, or it was closed in the middle.
     for (const name of readdirSync(join(DATA, "sessions")).filter((one) => one.endsWith(".json"))) {
       const file = join(DATA, "sessions", name);
