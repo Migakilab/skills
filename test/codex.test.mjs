@@ -20,7 +20,7 @@ function place(on, settings = `[mcp_servers.other]\nhttp_headers = { Authorizati
   const run = (input) =>
     spawnSync("node", [HOOK], {
       // Nothing answers at this address: what is tested here is what is written down.
-      env: { PATH: process.env.PATH, CODEX_HOME: root, PLUGIN_DATA: data, MIGAKI_ADDRESS: "http://127.0.0.1:9/v1/mcp" },
+      env: { PATH: process.env.PATH, HOME: root, USERPROFILE: root, CODEX_HOME: root, PLUGIN_DATA: data, MIGAKI_ADDRESS: "http://127.0.0.1:9/v1/mcp" },
       input: JSON.stringify({ session_id: "s1", turn_id: "t1", cwd: root, ...input }),
     }).status;
   const written = () => {

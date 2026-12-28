@@ -1,10 +1,10 @@
 {
   "name": "migaki",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "license": "MIT",
   "description": "Connects Claude Code to Migaki Suite: ask your organisation's files and your earlier chats, keep decisions and whole sessions, make documents and see what needs you.",
   "author": {
-    "name": "Migaki Studios"
+    "name": "Migaki Ltd"
   },
   "homepage": "https://askorion.com.ng/docs/skills/",
   "keywords": [
@@ -17,10 +17,11 @@
   "userConfig": {
     "key": {
       "type": "string",
-      "title": "Your Migaki Suite key",
-      "description": "In Migaki Suite open Workspaces, Agents, press Connect an agent and choose Claude Code. The command it shows ends with your key.",
+      "title": "A key, only if you were given one",
+      "description": "Leave this empty and sign in instead: npx -y github:Migakilab/skills claude-code",
       "sensitive": true,
-      "required": true
+      "default": "",
+      "required": false
     }
   },
   "privacyPolicyUrl": "https://askorion.com.ng/docs/legal/#privacy",

@@ -47,6 +47,8 @@ const run = (p, event = "Stop", session = "s1", more = {}) =>
     const child = spawn("node", [HOOK], {
       env: {
         PATH: process.env.PATH,
+        HOME: p.data,
+        USERPROFILE: p.data,
         CLAUDE_PLUGIN_OPTION_KEY: "mgk_test",
         CLAUDE_PLUGIN_DATA: p.data,
         CLAUDE_PROJECT_DIR: p.folder,
@@ -179,7 +181,7 @@ test("a project cannot send the key to another address", async () => {
   await run(p, "Stop", "s1", { MIGAKI_ADDRESS: `http://127.0.0.1.evil.example:${server.address().port}/v1/mcp`, CLAUDE_PLUGIN_OPTION_KEY: "" });
   assert.equal(suite.calls.length, 0);
   const { readFileSync } = await import("node:fs");
-  const source = readFileSync(HOOK, "utf8");
+  const source = readFileSync(new URL("../hooks/connection.mjs", import.meta.url), "utf8");
   const pattern = new RegExp(/const ADDRESS = \/(.*)\/\.test/.exec(source)[1].replaceAll("\\/", "/"));
   for (const bad of ["http://127.0.0.1.evil.example:1/v1/mcp", "https://evil.example/v1/mcp", "http://localhost:1@evil.example/v1/mcp"]) assert.doesNotMatch(bad, pattern);
 });

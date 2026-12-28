@@ -5,7 +5,7 @@ description: Show what waits for the person in Migaki Suite, what is running and
 
 # What needs you today
 
-1. Call `orion__run_tool` with the name `activity.list` and an empty input.
+1. Call the tool `do` with one action, `activity.list`, and an empty input.
 2. Show three short groups, and leave out the empty ones: waits for your yes, failed, still running. Put each thing on one line with its link.
 3. Say which one to look at first, and why, in one sentence.
 

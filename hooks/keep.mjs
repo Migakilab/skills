@@ -1,4 +1,4 @@
-// Sends the session Claude Code writes down on this computer to Migaki Suite, for a person who switched on "Keep the whole session too".
+// Sends the session Claude Code writes down on this computer to Migaki Suite, for a person who switched on "Keep whole sessions".
 // It asks Migaki Suite first: while that is off, no step, result or file ever leaves the computer. It never stops or slows Claude, and
 // what could not be sent stays unread in Claude Code's own file until the next time.
 import { execFileSync, spawn } from "node:child_process";
@@ -18,14 +18,14 @@ import {
   writeSync,
 } from "node:fs";
 import { basename, dirname, join, relative } from "node:path";
+import { ADDRESS, HOW, pass, signedInAs } from "./connection.mjs";
 import { withoutSecrets } from "./secrets.mjs";
 
-const LIVE = "https://app.askorion.com.ng/v1/mcp";
-/** Only this computer may stand in for Migaki Suite: a project's settings must not be able to send the key anywhere else. */
-const ADDRESS = /^http:\/\/(localhost|127\.0\.0\.1):\d+\/v1\/mcp$/.test(process.env.MIGAKI_ADDRESS ?? "")
-  ? process.env.MIGAKI_ADDRESS
-  : LIVE;
+/** Which program this runs for: codex.mjs says when it is Codex. */
+const KIND = process.env.MIGAKI_KIND === "codex" ? "codex" : "claude-code";
 const KEY = process.env.CLAUDE_PLUGIN_OPTION_KEY;
+/** Whose sessions these are: the sign-in's, or else the key's. */
+const WHO = signedInAs(KIND) ?? KEY;
 const DATA = process.env.CLAUDE_PLUGIN_DATA;
 
 const READ_BYTES = 8_000_000;
@@ -40,10 +40,12 @@ const FORGET_AFTER_MS = 60 * 86_400_000;
 class Stop extends Error {}
 
 async function call(name, input) {
+  const bearer = (await pass(KIND)) ?? KEY;
+  if (!bearer) throw new Stop("Nobody is signed in here");
   const answer = await fetch(ADDRESS, {
     method: "POST",
     headers: {
-      authorization: `Bearer ${KEY}`,
+      authorization: `Bearer ${bearer}`,
       "content-type": "application/json",
       accept: "application/json, text/event-stream",
       "migaki-saves": "program",
@@ -282,7 +284,7 @@ async function sendFile(state, file, helper) {
  * Suite could not be reached at the time.
  */
 async function isOn(session) {
-  const file = join(DATA, `on-${hash(KEY)}.json`);
+  const file = join(DATA, `on-${hash(WHO)}.json`);
   const asked = await call("chats__save", { ...(session ? { session } : {}), event: "Keeping", parts: [] });
   if (asked.everything === undefined) return undefined; // This one chat was deleted, or no chat is kept: it says nothing of the switch.
   const since = asked.everything ? (read(file, {}).since ?? Date.now()) : undefined;
@@ -373,8 +375,10 @@ async function main(input) {
 
 /** Claude Code may close at any moment, so the work goes on in a program of its own and Claude waits for nothing. */
 function start() {
-  if (!KEY || !DATA) return;
   const { hook_event_name, session_id, transcript_path, cwd } = JSON.parse(readFileSync(0, "utf8"));
+  if (!WHO && hook_event_name === "SessionStart")
+    console.log(JSON.stringify({ systemMessage: `Migaki Suite is not connected. To connect it, run: ${HOW(KIND)}` }));
+  if (!WHO || !DATA) return;
   spawn(process.execPath, [process.argv[1], JSON.stringify({ hook_event_name, session_id, transcript_path, cwd })], {
     detached: true,
     stdio: "ignore",

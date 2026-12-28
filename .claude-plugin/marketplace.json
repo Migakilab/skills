@@ -2,7 +2,7 @@
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "migaki",
   "description": "Skills for working with your organisation's files and memory in Migaki Suite.",
-  "owner": { "name": "Migaki Studios" },
+  "owner": { "name": "Migaki Ltd" },
   "plugins": [
     {
       "name": "migaki",
