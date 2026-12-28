@@ -24,6 +24,6 @@
       "required": false
     }
   },
-  "privacyPolicyUrl": "https://askorion.com.ng/docs/legal/#privacy",
+  "privacyPolicyUrl": "https://askorion.com.ng/legal/privacy/",
   "icon": "./.claude-plugin/icon.png"
 }
