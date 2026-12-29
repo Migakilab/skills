@@ -20,3 +20,7 @@ Every action below runs with the tool `do`, up to 20 in one call. Put everything
 To change a document, read it with `docs.read` for its block ids, then use `docs.edit`. Change only what was asked. For a spreadsheet or a presentation, ask `orion.find_tools` which action does it.
 
 If an answer holds an `approvalId`, nothing has changed yet. Say that it waits for a yes on Home.
+
+To put a file from this computer there, or take one from there, ask `files.upload_link` or `files.download_link` for an address and move the bytes with your own tools. An address works for ten minutes. Never paste a file's contents into a call.
+
+To say something about a file without changing it, use `comments.add`, with the words it is about in `about`. Read `comments.list` before you change a file that others are discussing.
