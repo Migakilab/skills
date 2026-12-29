@@ -1,6 +1,6 @@
 {
   "name": "migaki",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "license": "MIT",
   "description": "Connects Claude Code to Migaki Suite: ask your organisation's files and your earlier chats, keep decisions and whole sessions, make documents and see what needs you.",
   "author": {
