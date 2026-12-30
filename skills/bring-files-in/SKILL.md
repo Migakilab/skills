@@ -7,6 +7,8 @@ description: "Use when someone wants a folder of files, or what another tool rem
 
 Migaki Suite gives you two tools. `search` finds things: it is what `memory.search` means below, and with `open` set to 3 the best three come opened in the same answer. `do` runs every other action named here, up to 20 in one call; `memory.open` opens several results at once, by their `sourceId`s as `ids`. When you don't know which action does a job, `orion.find_tools` finds it.
 
+When a call changes something, give `do` a `goal`: one short line on what the work is for. Colleagues who may open the file see it, so leave out anything private. To move a file between this computer and Migaki Suite, ask `files.upload_link` or `files.download_link` for an address and move the bytes with your own tools. An address works for ten minutes. Never paste a file's contents into a call.
+
 1. List what there is before moving anything: names, kinds, dates, and which look like copies of each other. Say how many there are.
 2. Look at the folders already here with folders.list and files.list. Use them; make a new folder only when nothing fits.
 3. Show the person a short plan: which files go where, which are left out and why. Wait for their yes.

@@ -7,6 +7,8 @@ description: "Use when something is decided, agreed, found out, tried without su
 
 Migaki Suite gives you two tools. `search` finds things: it is what `memory.search` means below, and with `open` set to 3 the best three come opened in the same answer. `do` runs every other action named here, up to 20 in one call; `memory.open` opens several results at once, by their `sourceId`s as `ids`. When you don't know which action does a job, `orion.find_tools` finds it.
 
+When a call changes something, give `do` a `goal`: one short line on what the work is for. Colleagues who may open the file see it, so leave out anything private. To move a file between this computer and Migaki Suite, ask `files.upload_link` or `files.download_link` for an address and move the bytes with your own tools. An address works for ten minutes. Never paste a file's contents into a call.
+
 A note is one thing worth keeping by itself. The conversation it came from is kept as a chat, so do not write a whole conversation into a note.
 
 1. Search first. If a note already says it, say that instead of saving it twice. If one says the opposite, show it and ask which holds.

@@ -93,7 +93,7 @@ You don't have to type their names. Ask in your own words and your agent picks t
 | [`/migaki:bring-files-in`](skills/bring-files-in/SKILL.md) | Moves a folder, or what another tool remembers, in here in good order | "Bring my Contracts folder in" |
 | [`/migaki:sort-out-two-versions`](skills/sort-out-two-versions/SKILL.md) | Finds which of two files or notes to go by | "Which price list do we go by?" |
 
-These are the same skills Orion works by in Migaki Suite. They are written there, and copied here when they change. If your organisation has switched them on there, Claude Code and Codex are not offered them twice.
+These are the same skills Orion works by in Migaki Suite. They are written there, and copied here when they change. If your organisation has switched them on there, Claude Code and Codex are not offered them twice. If you connected Codex before version 0.7, run its install line once more for that.
 
 ## How it works
 

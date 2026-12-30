@@ -7,6 +7,8 @@ description: "Use when a question or a task depends on this person's work: a pri
 
 Migaki Suite gives you two tools. `search` finds things: it is what `memory.search` means below, and with `open` set to 3 the best three come opened in the same answer. `do` runs every other action named here, up to 20 in one call; `memory.open` opens several results at once, by their `sourceId`s as `ids`. When you don't know which action does a job, `orion.find_tools` finds it.
 
+When a call changes something, give `do` a `goal`: one short line on what the work is for. Colleagues who may open the file see it, so leave out anything private. To move a file between this computer and Migaki Suite, ask `files.upload_link` or `files.download_link` for an address and move the bytes with your own tools. An address works for ten minutes. Never paste a file's contents into a call.
+
 1. Search with memory.search, in the words a colleague would have written, not the whole question. One search covers files, notes, folders, people and the person's own chats with every agent. If nothing fits, search once more with other words.
 2. A result is one part, or a short card on the whole. When the answer may rest on the rest, open it. One marked whole has nothing more to open.
 3. For counts, sums and averages over a sheet, use tables.query. Never add up rows by eye. If it reports hidden columns, say that some were left out.
