@@ -1,12 +1,15 @@
 ---
 name: today
-description: Use when someone asks what needs them, what is waiting, or to catch up. Shows what waits, runs and failed in Migaki Suite.
+description: "Use when someone asks what needs them, what is waiting, or to catch up at the start of the day. In Migaki Suite: Shows what waits for you, what is running and what failed."
 ---
 
-# What needs you today
+# Today
 
-1. Call the tool `do` with one action, `activity.list`, and an empty input.
-2. Show three short groups, and leave out the empty ones: waits for your yes, failed, still running. Put each thing on one line with its link.
-3. Say which one to look at first, and why, in one sentence.
+Migaki Suite gives you two tools. `search` finds things: it is what `memory.search` means below, and with `open` set to 3 the best three come opened in the same answer. `do` runs every other action named here, up to 20 in one call; `memory.open` opens several results at once, by their `sourceId`s as `ids`. When you don't know which action does a job, `orion.find_tools` finds it.
 
-You can't approve anything. Only the person can say yes, on Home. If nothing waits, say so in one line.
+1. Read activity.list, with an empty input.
+2. Give three short groups and leave out the empty ones: waits for your yes, failed, still running. One line each, with its link.
+3. Say which to look at first, and why, in one sentence.
+4. If nothing waits, say so in one line.
+
+Never say yes for the person: only they can, on Home.

@@ -1,10 +1,12 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
-import { chmodSync, existsSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, beforeEach, test } from "node:test";
+
+import { BRINGS } from "../hooks/connection.mjs";
 
 const PROGRAM = new URL("../hooks/connection.mjs", import.meta.url).pathname;
 const suite = { asked: [], gone: false, passes: 0 };
@@ -62,7 +64,7 @@ test("signing in once gives the pass, in a file only its person reads, and never
   assert.doesNotMatch(said.out, /pass-1|again-1/);
   assert.equal(suite.authorize.code_challenge_method, "S256");
   assert.equal(suite.asked[0].code, "c1");
-  assert.deepEqual(await p.headers(), { Authorization: "Bearer pass-1" });
+  assert.deepEqual(await p.headers(), { Authorization: "Bearer pass-1", "migaki-skills": BRINGS });
   if (process.platform !== "win32") assert.equal(statSync(p.file).mode & 0o777, 0o600);
 });
 
@@ -70,7 +72,7 @@ test("a pass that ran out is renewed, and one that was removed is forgotten", as
   const p = place();
   await p.run(["claude-code"]);
   p.change({ until: 0 });
-  assert.deepEqual(await p.headers(), { Authorization: "Bearer pass-2" });
+  assert.deepEqual(await p.headers(), { Authorization: "Bearer pass-2", "migaki-skills": BRINGS });
   assert.equal(suite.asked[1].refresh_token, "again-1");
   suite.gone = true;
   p.change({ until: 0 });
@@ -91,4 +93,12 @@ test("a pass goes only to the address it was given for", async () => {
   const p = place();
   await p.run(["claude-code"]);
   assert.deepEqual(await p.headers({ MIGAKI_ADDRESS: "https://elsewhere.example/v1/mcp" }), {});
+});
+
+test("it says which skills it brings, the same in every place", () => {
+  const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
+  const here = readdirSync(new URL("../skills", import.meta.url)).sort();
+  assert.deepEqual(BRINGS.split(",").sort(), here);
+  assert.equal(JSON.parse(read(".mcp.json")).mcpServers.suite.headers["migaki-skills"], BRINGS);
+  for (const name of here) assert.match(read("README.md"), new RegExp(`skills/${name}/SKILL.md`));
 });

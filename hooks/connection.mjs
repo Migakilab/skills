@@ -18,6 +18,8 @@ export const ADDRESS = /^http:\/\/(localhost|127\.0\.0\.1):\d+\/v1\/mcp$/.test(p
   ? process.env.MIGAKI_ADDRESS
   : LIVE;
 const SKILLS = "Migakilab/skills";
+/** The skills this add-on brings, so that Migaki Suite does not offer the same ones again. */
+export const BRINGS = "ask,remember,make,project,today,bring-files-in,sort-out-two-versions";
 const HOME = join(homedir(), ".migaki");
 const WAIT_MS = 20 * 60_000;
 const NAMES = { "claude-code": "Claude Code", codex: "Codex" };
@@ -173,7 +175,7 @@ const INSTALLS = {
 async function main([what, kind]) {
   if (what === "headers") {
     const given = await pass(kind).catch(() => saved(kind)?.access);
-    console.log(JSON.stringify(given ? { Authorization: `Bearer ${given}` } : {}));
+    console.log(JSON.stringify(given ? { Authorization: `Bearer ${given}`, "migaki-skills": BRINGS } : {}));
     return;
   }
   const chosen = what ?? "claude-code";

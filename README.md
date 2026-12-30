@@ -19,7 +19,7 @@
 
 You tell your AI how the work is done, what was agreed and why the price changed. Then a better model comes out. You switch, and most of that stays behind.
 
-It should be the other way round: your memory at the centre, and the AI around it. This connects your agent to that memory, in [Migaki Suite](https://askorion.com.ng), and teaches it five jobs.
+It should be the other way round: your memory at the centre, and the AI around it. This connects your agent to that memory, in [Migaki Suite](https://askorion.com.ng), and teaches it seven jobs.
 
 ## Before / after
 
@@ -79,7 +79,7 @@ codex plugin add migaki@migaki
 
 No account yet? [Start here](https://app.askorion.com.ng/start).
 
-## The five skills
+## The seven skills
 
 You don't have to type their names. Ask in your own words and your agent picks the right one.
 
@@ -90,6 +90,10 @@ You don't have to type their names. Ask in your own words and your agent picks t
 | [`/migaki:make`](skills/make/SKILL.md) | Makes a document or a spreadsheet in the right folder | "A one-page summary of the refund rules" |
 | [`/migaki:project`](skills/project/SKILL.md) | Finds where a project stands when you start, and leaves its state for the next agent when you stop | "Pick up where we left off" |
 | [`/migaki:today`](skills/today/SKILL.md) | Shows what waits for you, what is running and what failed | "What needs me?" |
+| [`/migaki:bring-files-in`](skills/bring-files-in/SKILL.md) | Moves a folder, or what another tool remembers, in here in good order | "Bring my Contracts folder in" |
+| [`/migaki:sort-out-two-versions`](skills/sort-out-two-versions/SKILL.md) | Finds which of two files or notes to go by | "Which price list do we go by?" |
+
+These are the same skills Orion works by in Migaki Suite. They are written there, and copied here when they change. If your organisation has switched them on there, Claude Code and Codex are not offered them twice.
 
 ## How it works
 

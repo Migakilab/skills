@@ -1,21 +1,21 @@
 ---
 name: remember
-description: Use when something is decided, agreed, found out, tried without success, or to be remembered: remember this, note that, from now on. Saves it to the memory in Migaki Suite, so people and other agents find it.
+description: "Use when something is decided, agreed, found out, tried without success, or to be remembered: remember this, note that, from now on. In Migaki Suite: Keeps a decision, rule or fact as a note that people and other agents find later."
 ---
 
-# Remember it in Migaki Suite
+# Remember
 
-A note is one thing worth keeping by itself. The conversation it came from is kept as a session, which grows as the conversation goes on, so don't write a whole conversation into a note.
+Migaki Suite gives you two tools. `search` finds things: it is what `memory.search` means below, and with `open` set to 3 the best three come opened in the same answer. `do` runs every other action named here, up to 20 in one call; `memory.open` opens several results at once, by their `sourceId`s as `ids`. When you don't know which action does a job, `orion.find_tools` finds it.
 
-1. Call `search` first. If a note already says it, tell the person instead of saving it twice. If a note says the opposite, show it and ask which one holds.
-2. Write one note for one decision: what was decided, why, who decided and the date. Use full names and dates, so that it makes sense to someone who wasn't there. Give it a short title.
-3. Decide who may read it. When the work was done in a folder that others open, give its `folderId`: everyone who works there finds the note with their own agent. Otherwise nobody else sees it until it is shared. Set `for` to `me` unless the person says it is for their department or for everyone. Ask when the words leave it open.
-4. If it came from files, give their ids in `sourceFileIds`. Then only people who may open those files can read the note.
-5. Save it with the tool `do` and the action `memory.note`. Several notes go in one call. For something that changes, such as where a project stands, give `project` and a short `key`: the same key changes that note, so nobody finds two that disagree.
-6. If the answer holds an `approvalId`, nothing is saved yet. Tell the person it waits for their yes on Home.
+A note is one thing worth keeping by itself. The conversation it came from is kept as a chat, so do not write a whole conversation into a note.
 
-Worth a note without being asked, when it comes up in the work: a decision and its reason, a figure and where it came from, what was tried and did not work, who to ask about what, and the one thing the next person must know.
+1. Search first. If a note already says it, say that instead of saving it twice. If one says the opposite, show it and ask which holds.
+2. Write one note for one decision with memory.note: what was decided, why, who decided and the date. Use full names and dates, so it makes sense to someone who was not there. Give it a short title.
+3. Put it where the work is: give folderId when the job was done in a folder that others open, so that their agents find it. Otherwise it is the person's alone, unless they say who else it is for.
+4. When it came from files, give their ids in sourceFileIds, so only people who may open those files read the note.
+5. For something that keeps changing, such as where a project stands, give project and a short key: the same key changes that note, so nobody finds two that disagree.
+6. If the answer holds an approvalId, nothing is saved yet. Say that it waits for their yes on Home.
 
-When a call to `do` changes something, give it a `goal`: one short line on what the work is for. Colleagues who may open the file see it, so leave out anything private.
+Worth a note of its own, without being asked, when it comes up in the work: a decision and its reason, a figure and where it came from, what was tried and did not work, a name for something people here use, who to ask about what, and the one thing the next person must know.
 
 Never save passwords, keys or card numbers. Save what the person said, not your guess at what they meant.
