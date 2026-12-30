@@ -185,3 +185,31 @@ test("a project cannot send the key to another address", async () => {
   const pattern = new RegExp(/const ADDRESS = \/(.*)\/\.test/.exec(source)[1].replaceAll("\\/", "/"));
   for (const bad of ["http://127.0.0.1.evil.example:1/v1/mcp", "https://evil.example/v1/mcp", "http://localhost:1@evil.example/v1/mcp"]) assert.doesNotMatch(bad, pattern);
 });
+
+test("a sub-agent that hands its report back is kept as a report, however the session was cut up", async () => {
+  const p = place();
+  const helpers = join(p.transcript.replace(/\.jsonl$/, ""), "subagents");
+  mkdirSync(helpers, { recursive: true });
+  writeFileSync(p.transcript, WORK);
+  writeFileSync(join(helpers, "agent-1.meta.json"), '{"agentType":"researcher"}');
+  const file = join(helpers, "agent-1.jsonl");
+  writeFileSync(file, line("assistant", "h1", [{ type: "text", text: "I'll read it." }, { type: "tool_use", id: "h2", name: "Read", input: { file_path: "a" } }]));
+  await run(p, "SubagentStop");
+  appendFileSync(file, line("assistant", "h3", [{ type: "tool_use", id: "h4", name: "SubagentHandback", input: { message: "The bank keeps files for 45 days." } }]));
+  await run(p, "SubagentStop");
+  const report = sent().find((one) => one.id === "did:h4");
+  assert.deepEqual([report.kind, report.title, report.text], ["helper", "researcher", "The bank keeps files for 45 days."]);
+});
+
+test("the project's rules are kept as notes, and changed when they change", async () => {
+  const p = place();
+  writeFileSync(p.transcript, WORK);
+  writeFileSync(join(p.folder, "CLAUDE.md"), "# Website\nPrices are in kobo.");
+  await run(p);
+  writeFileSync(join(p.folder, "CLAUDE.md"), "# Website\nPrices are in naira.");
+  appendFileSync(p.transcript, line("user", "u8", "Go on."));
+  await run(p);
+  const notes = suite.calls.filter((one) => one.name === "memory__note").map((one) => one.arguments);
+  assert.deepEqual(notes.map((one) => one.key), ["rules/CLAUDE.md", "rules/CLAUDE.md"]);
+  assert.match(notes[1].text, /naira/);
+});

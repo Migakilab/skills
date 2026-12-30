@@ -1,6 +1,6 @@
 ---
 name: make
-description: Make a document or a spreadsheet in Migaki Suite from what the organisation's files say, in the right folder. Use when someone asks for a summary, letter, report, list or workbook that should live with the team's files.
+description: Use when someone asks for a document, letter, report, summary, list, spreadsheet or slides. Makes it in Migaki Suite from what the organisation's files say, in the right folder.
 ---
 
 # Make a file in Migaki Suite

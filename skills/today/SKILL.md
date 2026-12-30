@@ -1,6 +1,6 @@
 ---
 name: today
-description: Show what waits for the person in Migaki Suite, what is running and what failed. Use when someone asks what needs me, what is waiting, or to catch up at the start of the day.
+description: Use when someone asks what needs them, what is waiting, or to catch up. Shows what waits, runs and failed in Migaki Suite.
 ---
 
 # What needs you today

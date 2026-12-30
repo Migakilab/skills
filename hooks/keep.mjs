@@ -145,9 +145,13 @@ function partsOf(lines, names, helper, since) {
       add(uuid, "handover", textOf(blocks), at);
       continue;
     }
-    blocks.forEach((block, i) => {
+    for (const [i, block] of blocks.entries()) {
       if (block.type === "tool_use") {
         names[block.id] = block.name;
+        if (helper && block.name === "SubagentHandback") {
+          add(`did:${block.id}`, "helper", block.input?.message, at, helper);
+          continue;
+        }
         add(`did:${block.id}`, "did", doing(block.name, block.input), at, by(block.name));
       } else if (block.type === "tool_result") {
         const name = names[block.tool_use_id] ?? "";
@@ -162,14 +166,14 @@ function partsOf(lines, names, helper, since) {
       } else if (block.type === "text" && entry.type === "assistant") {
         add(`${uuid}:${i}`, helper ? "did" : "answered", block.text, at, helper && by("on the way"));
       }
-    });
+    }
     if (entry.type === "user" && !helper && !entry.isMeta) {
       const typed = textOf(blocks.filter((one) => one.type === "text" || one.type === "image"));
       if (typed && !NOT_TYPED.test(typed)) add(uuid, "asked", typed, at);
     }
   }
-  if (helper) {
-    // What a helper says last is its report; what it said before that is on the way there.
+  if (helper && !parts.some((one) => one.kind === "helper")) {
+    // One that hands nothing back reports in what it says last; what it said before that is on the way there.
     const last = parts.findLast((one) => one.title === by("on the way"));
     if (last) Object.assign(last, { kind: "helper", title: helper.slice(0, 200) });
   }
@@ -218,14 +222,17 @@ function filesIn(folder, deep = true) {
   );
 }
 
-/** Keeps Claude's own memory of the project, and the project's `.migaki` folder, as notes only their person and that person's agents read. */
+/** What a project tells every agent that works in it. */
+const RULES = ["CLAUDE.md", "AGENTS.md", ".claude/CLAUDE.md"];
+
+/** Keeps Claude's own memory of the project, the project's rules and its `.migaki` folder, as notes only their person and that person's agents read. */
 async function sendNotes(state, folders) {
   state.notes ??= {};
   let left = NOTES_AT_ONCE;
-  for (const { folder, as } of folders) {
+  for (const { folder, as, only } of folders) {
     if (!existsSync(folder)) continue;
     const here = new Set();
-    for (const file of filesIn(folder)) {
+    for (const file of only ? only.map((one) => join(folder, one)).filter(existsSync) : filesIn(folder)) {
       const key = `${as}/${relative(folder, file).replaceAll("\\", "/")}`.slice(0, 300);
       here.add(key);
       const text = withoutSecrets(readFileSync(file, "utf8")).trim();
@@ -310,6 +317,7 @@ async function sendSession(state) {
   try {
     await sendNotes(project, [
       { folder: join(dirname(state.transcript), "memory"), as: "claude-memory" },
+      { folder: state.folder, as: "rules", only: RULES },
       { folder: join(state.folder, ".migaki"), as: ".migaki" },
     ]);
   } finally {

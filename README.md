@@ -88,7 +88,7 @@ You don't have to type their names. Ask in your own words and your agent picks t
 | [`/migaki:ask`](skills/ask/SKILL.md) | Answers from your files, notes and earlier chats, and names the source of every fact | "What do our refund rules say?" |
 | [`/migaki:remember`](skills/remember/SKILL.md) | Saves a decision with its reason | "We use the March price list from now on" |
 | [`/migaki:make`](skills/make/SKILL.md) | Makes a document or a spreadsheet in the right folder | "A one-page summary of the refund rules" |
-| [`/migaki:project`](skills/project/SKILL.md) | Keeps a project's map, audits, decisions and state in one folder that the next agent picks up | "Write down where we are" |
+| [`/migaki:project`](skills/project/SKILL.md) | Finds where a project stands when you start, and leaves its state for the next agent when you stop | "Pick up where we left off" |
 | [`/migaki:today`](skills/today/SKILL.md) | Shows what waits for you, what is running and what failed | "What needs me?" |
 
 ## How it works
@@ -128,7 +128,9 @@ Turn on **Keep whole sessions** in **Workspaces**, **Agents**, and the next agen
 
 - the commands your agent ran, the changes it made and what came back, which can hold words out of files on your computer;
 - in Claude Code, what its sub-agents did and reported, and its own summaries of a long session;
-- in Claude Code, its own memory of the project, and the project's `.migaki/` folder, as notes only you and your agents read.
+- the project's own rules, `CLAUDE.md` and `AGENTS.md`, and its `.migaki/` folder, and in Claude Code its own memory of the project, as notes only you and your agents read.
+
+What was said is found by a search, and so are the plans and documents your agent wrote, the reasons in its commits, what sub-agents reported and how each command ended. The rest is kept beside the session, to be opened there.
 
 This can hold other people's details, so turn it on only where you may keep them. While it is off, none of it leaves your computer, and what was done while it was off is never sent later. What looks like a password or a key is removed before it is sent.
 

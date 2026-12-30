@@ -1,6 +1,6 @@
 ---
 name: remember
-description: Save a decision, rule or fact to the organisation's memory in Migaki Suite so people and other AI sessions find it later. Use when someone says remember this, note that, we decided, or from now on.
+description: Use when something is decided, agreed, found out, tried without success, or to be remembered: remember this, note that, from now on. Saves it to the memory in Migaki Suite, so people and other agents find it.
 ---
 
 # Remember it in Migaki Suite
