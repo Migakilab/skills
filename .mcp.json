@@ -3,7 +3,7 @@
     "suite": {
       "type": "http",
       "url": "https://app.askorion.com.ng/v1/mcp",
-      "headers": { "Authorization": "Bearer ${user_config.key}", "migaki-saves": "program", "migaki-skills": "ask,remember,make,project,today,bring-files-in,sort-out-two-versions" },
+      "headers": { "Authorization": "Bearer ${user_config.key}", "migaki-saves": "program", "migaki-skills": "ask,remember,make,project,today,bring-files-in,how-it-works,sort-out-two-versions" },
       "headersHelper": "node hooks/connection.mjs headers claude-code"
     }
   }

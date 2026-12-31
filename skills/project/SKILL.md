@@ -18,7 +18,7 @@ When you start or resume:
 
 While you work, search again before you settle a format, a limit, a name or a rule. Save these as they happen with memory.note, one for each thing, with the project's name as project: a decision, why, and who took it; a figure and where it came from; what was tried and did not work, and why; who to ask about what.
 
-Before you stop, save one note with the project's name as project and the key state: done, not done, blocked, and the one next step. The same key changes the same note, so there is one state and not ten. When somebody else goes on with it, use a folder they can open: folderId, and the step in handover.next.
+Before you stop, save one note with the project's name as project and the key state: done, not done, blocked, and the one next step. The same key changes the same note, so there is one state and not ten. When somebody else goes on with it, use a folder they can open, in a workspace they are in: folderId, and the step in handover.next.
 
 Use names, dates, places and numbers, so that somebody who was not there can check them. Never write a password, a key or somebody's private details.
 

@@ -13,7 +13,7 @@ A note is one thing worth keeping by itself. The conversation it came from is ke
 
 1. Search first. If a note already says it, say that instead of saving it twice. If one says the opposite, show it and ask which holds.
 2. Write one note for one decision with memory.note: what was decided, why, who decided and the date. Use full names and dates, so it makes sense to someone who was not there. Give it a short title.
-3. Put it where the work is: give folderId when the job was done in a folder that others open, so that their agents find it. Otherwise it is the person's alone, unless they say who else it is for.
+3. Put it where the work is: give folderId when the job was done in a folder that others open, so that they and their agents find it: whoever can open the folder can read the note. Otherwise it is the person's alone, unless they say who else it is for.
 4. When it came from files, give their ids in sourceFileIds, so only people who may open those files read the note.
 5. For something that keeps changing, such as where a project stands, give project and a short key: the same key changes that note, so nobody finds two that disagree.
 6. If the answer holds an approvalId, nothing is saved yet. Say that it waits for their yes on Home.

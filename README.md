@@ -19,7 +19,7 @@
 
 You tell your AI how the work is done, what was agreed and why the price changed. Then a better model comes out. You switch, and most of that stays behind.
 
-It should be the other way round: your memory at the centre, and the AI around it. This connects your agent to that memory, in [Migaki Suite](https://askorion.com.ng), and teaches it seven jobs.
+It should be the other way round: your memory at the centre, and the AI around it. This connects your agent to that memory, in [Migaki Suite](https://askorion.com.ng), and teaches it eight jobs.
 
 ## Before / after
 
@@ -79,7 +79,7 @@ codex plugin add migaki@migaki
 
 No account yet? [Start here](https://app.askorion.com.ng/start).
 
-## The seven skills
+## The eight skills
 
 You don't have to type their names. Ask in your own words and your agent picks the right one.
 
@@ -91,6 +91,7 @@ You don't have to type their names. Ask in your own words and your agent picks t
 | [`/migaki:project`](skills/project/SKILL.md) | Finds where a project stands when you start, and leaves its state for the next agent when you stop | "Pick up where we left off" |
 | [`/migaki:today`](skills/today/SKILL.md) | Shows what waits for you, what is running and what failed | "What needs me?" |
 | [`/migaki:bring-files-in`](skills/bring-files-in/SKILL.md) | Moves a folder, or what another tool remembers, in here in good order | "Bring my Contracts folder in" |
+| [`/migaki:how-it-works`](skills/how-it-works/SKILL.md) | Says in plain words what a workspace, a folder and a lock are, who can open what, and why to have this beside the AI you use already | "I already use Claude, so why this?" |
 | [`/migaki:sort-out-two-versions`](skills/sort-out-two-versions/SKILL.md) | Finds which of two files or notes to go by | "Which price list do we go by?" |
 
 These are the same skills Orion works by in Migaki Suite. They are written there, and copied here when they change. If your organisation has switched them on there, Claude Code and Codex are not offered them twice. If you connected Codex before version 0.7, run its install line once more for that.

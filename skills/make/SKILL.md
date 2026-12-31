@@ -11,11 +11,11 @@ When a call changes something, give `do` a `goal`: one short line on what the wo
 
 1. Gather the facts first: one search for each part of what is wanted, then open the files and notes that matter. Stop when a search brings nothing new. Keep a list of the files you used.
 2. Look for a file that already does this job: files.list with named. If there is one, offer to change it instead of making a second.
-3. Choose the folder: the one the person named, or the one that holds the sources. Set mine to true for a private draft in their own space.
+3. Choose the folder: the one the person named, or the one that holds the sources. Everyone in a workspace can open what is put in it, except in a locked folder. Set mine to true for a draft that only this person should see, in their own space.
 4. Write it whole, once, with files.create: a document's words in content as Markdown, a workbook's rows in sheets, a presentation's slides in slides. Read your words over before you make it rather than after.
 5. Put [placeholders] where a fact is missing; never a guess. Where a figure or date is not settled, say so in the file itself, beside both versions.
 6. End a document with a short list of the files its facts came from.
-7. Give the person the link and one line on what is in it.
+7. Give the person the link, one line on what is in it, and who can open it.
 
 To change a document, read it with docs.read for its block ids, then use docs.edit. Change only what was asked. Read comments.list before you change a file that others are discussing, and use comments.add to say something about a file without changing it.
 

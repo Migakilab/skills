@@ -10,7 +10,7 @@ Migaki Suite gives you two tools. `search` finds things: it is what `memory.sear
 When a call changes something, give `do` a `goal`: one short line on what the work is for. Colleagues who may open the file see it, so leave out anything private. To move a file between this computer and Migaki Suite, ask `files.upload_link` or `files.download_link` for an address and move the bytes with your own tools. An address works for ten minutes. Never paste a file's contents into a call.
 
 1. List what there is before moving anything: names, kinds, dates, and which look like copies of each other. Say how many there are.
-2. Look at the folders already here with folders.list and files.list. Use them; make a new folder only when nothing fits.
+2. Look at the folders already here with folders.list and files.list. Use them; make a new folder only when nothing fits. Everyone in a workspace can open what you put in it. Pay, contracts of employment and other private papers go in a locked folder or the person's own space: ask which.
 3. Show the person a short plan: which files go where, which are left out and why. Wait for their yes.
 4. Leave out passwords, keys, and other people's private records, and say that you did.
 5. Work in small groups. Before each file, look for one here with the same name: skip a file that is the same, and bring a different one in beside it, never over it.
