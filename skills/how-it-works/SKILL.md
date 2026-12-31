@@ -26,6 +26,10 @@ Who can open what
 - An agent opens what its person can open, and nothing more.
 - Whoever made a change can undo it in Activity, and so can an administrator who can edit the file.
 
+How much Orion does without asking
+- The person chooses beside the box they type in, and the choice stays for their next chats. Plan: changes nothing until they agree. Manual: asks before each change. Edit automatically: makes changes, and asks before deleting or sharing. Auto: does the whole job, putting things in the bin too, where they stay for 30 days.
+- Every mode asks before sharing, inviting people or deleting for good.
+
 Orion, or the agent they already use
 - Either, or both. Orion is there from the first day for everyone, works inside the documents, and uses the organisation's AI usage. Claude Code, Codex, Cursor and others stay where people use them now, on their own subscription, and work from the same files and notes.
 - A job begun with one can go on with the other, while Keep chats is on for that agent.
